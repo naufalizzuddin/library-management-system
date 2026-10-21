@@ -1,6 +1,28 @@
-<?php 
-  include "connection.php";
-  session_start();
+<?php
+  require_once __DIR__ . '/../session.php';
+  require_once __DIR__ . '/connection.php';
+
+  $loginError = false;
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $statement = mysqli_prepare($link,
+      'SELECT username FROM librarian_registration WHERE username = ? AND password = ? LIMIT 1');
+    mysqli_stmt_bind_param($statement, 'ss', $username, $password);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_bind_result($statement, $accountUsername);
+    $authenticated = mysqli_stmt_fetch($statement);
+    mysqli_stmt_close($statement);
+
+    if ($authenticated) {
+      session_regenerate_id(true);
+      $_SESSION['librarian'] = $accountUsername;
+      session_write_close();
+      header('Location: display_student_info.php');
+      exit;
+    }
+    $loginError = true;
+  }
 ?>
 
 <!DOCTYPE html>
@@ -53,29 +75,11 @@
 
 </div>
 
-<?php 
-  if(isset($_POST['submit1'])) {
-    $count = 0;
-    $res = mysqli_query($link, "SELECT * from librarian_registration where username = '$_POST[username]' && password = '$_POST[password]' ");
-
-    $count = mysqli_num_rows($res);
-
-    if ($count == 0) {
-      ?>
+<?php if ($loginError): ?>
       <div class="alert alert-danger col-lg-12 col-lg-push-0">
         <strong style="color:white">Invalid</strong> Username Or Password.
       </div>
-<?php
-    } else {
-      $_SESSION["librarian"] = $_POST["username"];
-      ?>
-      <script type="text/javascript"> 
-        window.location= "display_student_info.php";
-      </script>
-<?php 
-    }
-  }
-?>
+<?php endif; ?>
 
 
 

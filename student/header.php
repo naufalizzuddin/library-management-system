@@ -1,15 +1,12 @@
 <?php 
-    session_start();
+    require_once __DIR__ . '/../session.php';
 
     if (!isset($_SESSION["username"])) {
-        ?>
-            <script>
-                window.location="login.php";
-            </script>
-        <?php
+        header('Location: login.php');
+        exit;
     }
 
-    include "connection.php";
+    require_once __DIR__ . '/connection.php';
     $totalmsg = 0;
     $res = mysqli_query($link, "SELECT * FROM messages WHERE dst_username = '$_SESSION[username]' AND read_msg = 'no'");
     $totalmsg = mysqli_num_rows($res);

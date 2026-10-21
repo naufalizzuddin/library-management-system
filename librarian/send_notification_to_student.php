@@ -72,7 +72,7 @@
     $title = $_POST["title"];
     $msg = $_POST["msg"];
 
-    mysqli_query($link, "INSERT INTO messages VALUES('', '$src_username', '$dst_username', '$title', '$msg', 'no')") or die(mysqli_error($link));
+    mysqli_query($link, "INSERT INTO messages VALUES(NULL, '$src_username', '$dst_username', '$title', '$msg', 'no')") or die(mysqli_error($link));
 
     ?> 
       <script type="text/javascript">
@@ -84,4 +84,4 @@
 
 <?php 
   include "footer.php";
-?>        
+?>

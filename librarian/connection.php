@@ -1,4 +1,2 @@
 <?php
-  $link = mysqli_connect("localhost", "root", "" );
-  mysqli_select_db($link, "lms");
-?>
+  require_once __DIR__ . '/../db_connection.php';

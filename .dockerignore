@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+**/.idea
+*.log
+README.md
+compose.yaml
+db
+tests

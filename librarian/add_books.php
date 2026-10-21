@@ -76,7 +76,7 @@
     $bookquantity = $_POST["book-quantity"];
     $available = $_POST["available-quantity"];
     $librarian = $_SESSION["librarian"];
-    mysqli_query($link, "INSERT INTO add_books VALUES('', '$bookname', '$dst1', '$bookauthor', '$bookpublisher', '$bookquantity', '$available', '$librarian')");
+    mysqli_query($link, "INSERT INTO add_books VALUES(NULL, '$bookname', '$dst1', '$bookauthor', '$bookpublisher', '$bookquantity', '$available', '$librarian')");
 
     ?>
       <script type="text/javascript"> 
@@ -91,4 +91,4 @@
 
 <?php 
   include "footer.php";
-?>        
+?>

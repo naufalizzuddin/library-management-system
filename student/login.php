@@ -1,7 +1,28 @@
+<?php
+  require_once __DIR__ . '/../session.php';
+  require_once __DIR__ . '/connection.php';
 
-<?php 
-  session_start();
-  include "connection.php";
+  $loginError = false;
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $statement = mysqli_prepare($link,
+      "SELECT username FROM student_registration WHERE username = ? AND password = ? AND status = 'yes' LIMIT 1");
+    mysqli_stmt_bind_param($statement, 'ss', $username, $password);
+    mysqli_stmt_execute($statement);
+    mysqli_stmt_bind_result($statement, $accountUsername);
+    $authenticated = mysqli_stmt_fetch($statement);
+    mysqli_stmt_close($statement);
+
+    if ($authenticated) {
+      session_regenerate_id(true);
+      $_SESSION['username'] = $accountUsername;
+      session_write_close();
+      header('Location: my_issued_books.php');
+      exit;
+    }
+    $loginError = true;
+  }
 ?>
 
 <!DOCTYPE html>
@@ -52,7 +73,7 @@
 
             <div class="separator">
                 <p class="change_link">New to site?
-                    <a href="registration.html"> Create Account </a>
+                    <a href="registration.php"> Create Account </a>
                 </p>
             </div>
         </form>
@@ -61,29 +82,11 @@
 
 </div>
 
-<?php 
-  if(isset($_POST['submit1'])) {
-    $count = 0;
-    $res = mysqli_query($link, "SELECT * from student_registration where username = '$_POST[username]' && password = '$_POST[password]' && status = 'yes' ");
-
-    $count = mysqli_num_rows($res);
-
-    if ($count == 0) {
-      ?>
+<?php if ($loginError): ?>
       <div class="alert alert-danger col-lg-12 col-lg-push-0">
         <strong style="color:white">Invalid</strong> Username Or Password.
       </div>
-<?php
-    } else {
-      $_SESSION['username'] = $_POST['username'];
-      ?>
-      <script type="text/javascript"> 
-        window.location= "my_issued_books.php";
-      </script>
-<?php 
-    }
-  }
-?>
+<?php endif; ?>
 
 
 

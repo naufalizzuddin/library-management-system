@@ -65,7 +65,7 @@
                 $username = $_POST['username'];
                 $password = $_POST['password'];
                 $email = $_POST['email'];
-                mysqli_query($link, "INSERT INTO student_registration values('', '$firstname', '$lastname', '$username', '$password', '$email', 'no')"); 
+                mysqli_query($link, "INSERT INTO student_registration values(NULL, '$firstname', '$lastname', '$username', '$password', '$email', 'no')");
               ?>
                   <div class="alert alert-success col-lg-12 col-lg-push-0">
                       Registration successfully, You will get email when your account is approved

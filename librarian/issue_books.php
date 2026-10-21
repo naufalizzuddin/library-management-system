@@ -126,7 +126,7 @@
                                     <?php
                                   } else {
 
-                                  mysqli_query($link, "INSERT INTO issue_books VALUES('', '$studentname', '$studentemail', '$bookname', '$issuedate', '$returndate', '$studentusername', 'no')");
+                                  mysqli_query($link, "INSERT INTO issue_books VALUES(NULL, '$studentname', '$studentemail', '$bookname', '$issuedate', '$returndate', '$studentusername', 'no')");
 
                                   mysqli_query($link, "UPDATE add_books SET available_qty = available_qty - 1 WHERE book_name = '$bookname'");
 
@@ -150,4 +150,4 @@
 
 <?php 
   include "footer.php";
-?>        
+?>

@@ -1,12 +1,8 @@
-
-<?php 
-    session_start();
+<?php
+    require_once __DIR__ . '/../session.php';
     if (!isset($_SESSION["librarian"])) {
-        ?>
-            <script>
-                window.location="login.php";
-            </script>
-        <?php
+        header('Location: login.php');
+        exit;
     }
 ?>
 
