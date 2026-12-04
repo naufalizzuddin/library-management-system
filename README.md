@@ -23,22 +23,63 @@ diubah secara atomik, dan tampilannya memakai CSS/JS buatan sendiri bertema
 - [Perintah yang sering dipakai](#perintah-yang-sering-dipakai)
 - [Struktur folder](#struktur-folder)
 - [Pengujian](#pengujian)
-- [Catatan teknis](#catatan-teknis)
 
 ## Tampilan
 
 Screenshot di bawah memakai data contoh dari `bin/seed-demo.php` (lihat
 [Mencoba dengan data contoh](#mencoba-dengan-data-contoh)).
 
-**Halaman masuk.** Satu halaman untuk petugas dan siswa. Jika mode demo aktif, tombol
-akun demo muncul di bawah formulir.
+Gambar diurutkan per peran: halaman umum, halaman petugas, lalu halaman siswa.
+
+### Halaman umum
+
+**Masuk.** Satu halaman untuk petugas dan siswa. Jika mode demo aktif, tombol akun demo
+muncul di bawah formulir.
 
 ![Halaman masuk](docs/screenshots/01-masuk.png)
 
-**Dashboard petugas.** Jumlah koleksi, pinjaman aktif, keterlambatan, dan anggota. Grafik
+**Daftar.** Siswa membuat akun sendiri. Akun baru berstatus *menunggu* sampai disetujui
+petugas, jadi orang luar tidak bisa langsung meminjam.
+
+![Halaman daftar](docs/screenshots/08-daftar.png)
+
+**Akun.** Petugas dan siswa bisa mengganti kata sandi. Kata sandi lama wajib diisi dan
+kata sandi baru minimal 8 karakter.
+
+![Halaman akun](docs/screenshots/16-akun.png)
+
+### Petugas
+
+**Dashboard.** Jumlah koleksi, pinjaman aktif, keterlambatan, dan anggota. Grafik
 peminjaman 12 bulan digambar sebagai punggung buku di rak (bulan tertinggi berwarna
 oranye), disertai daftar buku terlambat dengan tombol **Ingatkan**, buku terpopuler, dan
 aktivitas terbaru.
+
+![Dashboard petugas](docs/screenshots/02-dashboard.png)
+
+**Koleksi buku.** Cari berdasarkan judul, penulis, penerbit, atau ISBN, lalu saring per
+kategori dan urutkan. Kolom *Tersedia* menunjukkan stok yang bisa dipinjam dari total
+eksemplar (merah jika habis). Tombol **Pinjamkan** langsung membuka slip peminjaman
+untuk buku tersebut.
+
+![Koleksi buku](docs/screenshots/09-koleksi.png)
+
+**Detail buku.** Data buku, ketersediaan, dan riwayat peminjaman per buku lengkap dengan
+statusnya, sehingga mudah melihat siapa yang terakhir meminjam.
+
+![Detail buku](docs/screenshots/10-detail-buku.png)
+
+**Tambah dan ubah buku.** Sampul bersifat opsional. Gambar yang diunggah dipotong 2:3
+dan disimpan ulang sebagai WebP. Tanpa gambar, pratinjau di kanan menunjukkan sampul
+buatan dari judul dan penulis.
+
+![Tambah buku](docs/screenshots/11-tambah-buku.png)
+
+**Anggota.** Tab *Semua*, *Menunggu*, *Aktif*, dan *Nonaktif*. Pendaftar baru disetujui
+atau ditolak di sini, dan anggota yang bermasalah bisa dinonaktifkan. Jumlah pinjaman
+aktif dan keterlambatan setiap siswa terlihat di tabel.
+
+![Anggota](docs/screenshots/12-anggota.png)
 
 **Peminjaman.** Tab per status seperti laci katalog. Baris terlambat diberi garis merah
 dan perkiraan dendanya langsung terlihat. Pengembalian dikonfirmasi lewat dialog yang
@@ -46,7 +87,26 @@ menyebutkan besar denda.
 
 ![Peminjaman terlambat](docs/screenshots/03-peminjaman.png)
 
-**Katalog siswa.** Buku tanpa foto sampul mendapat sampul buatan dari judul dan penulis.
+**Catat peminjaman.** Untuk siswa yang datang langsung ke perpustakaan. Jatuh tempo
+otomatis 7 hari setelah tanggal pinjam dan aturan pinjam ditampilkan di samping slip.
+Pengajuan dari katalog cukup disetujui di tab *Pengajuan*.
+
+![Catat peminjaman](docs/screenshots/13-catat-peminjaman.png)
+
+**Pesan.** Petugas mengirim pesan ke siswa tertentu. Daftar pesan terkirim menunjukkan
+apakah pesan sudah dibaca. Pengingat jatuh tempo dari tombol **Ingatkan** ikut masuk ke
+daftar ini.
+
+![Pesan](docs/screenshots/14-pesan.png)
+
+**Log aktivitas.** Setiap peminjaman, pengembalian, perubahan buku, dan persetujuan akun
+dicatat bersama pelaku dan waktunya.
+
+![Log aktivitas](docs/screenshots/15-aktivitas.png)
+
+### Siswa
+
+**Katalog.** Buku tanpa foto sampul mendapat sampul buatan dari judul dan penulis.
 Tombol berubah sesuai keadaan: *Ajukan*, *Sudah diajukan*, *Stok habis*, atau
 *Batas pinjam penuh*.
 
@@ -57,8 +117,15 @@ mundur, lalu berubah merah dan menampilkan denda jika terlambat.
 
 ![Pinjaman saya](docs/screenshots/05-pinjaman-saya.png)
 
-**Mode gelap dan tampilan ponsel.** Tema mengikuti pengaturan perangkat dan bisa diganti
-lewat tombol matahari/bulan. Di layar kecil, tabel berubah menjadi kartu.
+**Kotak masuk.** Pesan dan pengingat dari petugas. Pesan yang belum dibaca diberi tanda
+*Baru* dan latar oranye.
+
+![Kotak masuk](docs/screenshots/17-kotak-masuk.png)
+
+### Mode gelap dan tampilan ponsel
+
+Tema mengikuti pengaturan perangkat dan bisa diganti lewat tombol matahari/bulan. Di
+layar kecil, tabel berubah menjadi kartu.
 
 ![Mode gelap](docs/screenshots/06-dashboard-gelap.png)
 
@@ -179,15 +246,6 @@ Salin `.env.example` menjadi `.env`, lalu ubah yang perlu.
 | `PERPUSKU_DEMO_MODE`, `PERPUSKU_DEMO_PASSWORD` | mode demo | `false`, kosong |
 | `PERPUSKU_SECURE_COOKIES` | `true` jika memakai HTTPS | `false` |
 
-### Memperbarui dari versi lama
-
-Versi ini memakai skema baru (`users`, `books`, `loans`, ...). Cukup jalankan
-`docker compose up -d --build`; tabel baru dibuat di samping tabel lama
-(`librarian_registration`, `add_books`, ...) tanpa menyentuhnya. Data lama tidak
-dipindahkan otomatis karena isinya hanya data contoh, dan volume `book_images` dari versi
-lama tidak dipakai lagi. Untuk benar-benar mulai bersih, pakai `docker compose down -v`
-(menghapus semua data).
-
 ## Perintah yang sering dipakai
 
 | Keperluan | Perintah |
@@ -239,43 +297,3 @@ pengembalian ganda, alur pengajuan, ekspor CSV, dan jumlah query dashboard.
 
 Setiap push ke GitHub menjalankan lint PHP, test, seed data contoh, dan smoke test HTTP
 lewat GitHub Actions.
-
-## Catatan teknis
-
-Versi pertama aplikasi ini adalah kode tutorial PHP klasik. Masalah yang diperbaiki:
-
-- **Halaman aksi tanpa login.** `approve.php`, `delete_books.php`, dan `return.php` dulu
-  bisa dibuka siapa pun. Sekarang semua rute melewati satu router yang memeriksa peran,
-  dan aksi yang mengubah data hanya menerima POST dengan token CSRF.
-- **SQL injection** di hampir semua halaman. Sekarang seluruh query memakai PDO prepared
-  statement dengan `ATTR_EMULATE_PREPARES = false`.
-- **Upload file berbahaya.** Dulu file disimpan dengan nama asli di folder yang dieksekusi
-  Apache. Sekarang gambar dibaca ulang dengan GD, dipotong 2:3, ditulis sebagai WebP
-  bernama acak di luar `public/`, dan disajikan lewat PHP hanya untuk pengguna yang login.
-- **Kata sandi teks biasa.** Sekarang memakai `password_hash`, login dikunci 15 menit
-  setelah 5 kali gagal, dan logout hanya lewat POST.
-- **XSS.** Semua output melewati `e()` (`htmlspecialchars`). Header CSP melarang skrip
-  inline dan skrip dari domain lain.
-- **Stok bisa minus atau bertambah dua kali.** Stok diubah dengan
-  `UPDATE ... WHERE available > 0` di dalam transaksi, dan perubahan status pinjaman
-  mensyaratkan status lama. Membuka tautan "kembalikan" dua kali tidak lagi menambah stok.
-- **Relasi lewat nama buku.** Sekarang memakai foreign key `book_id`/`user_id`, kolom angka
-  bertipe `INT`, tanggal bertipe `DATE`, `UNIQUE` pada username/email/ISBN, dan
-  `CHECK (available <= stock)`.
-
-Performa:
-
-- Semua daftar memakai paginasi dan index (`status, due_on`, `user_id, status`,
-  `borrowed_on`, dan lainnya).
-- Dashboard dihitung dengan query agregat, sehingga jumlah query-nya tetap berapa pun
-  banyaknya data (ada test untuk ini).
-- Template Gentelella (Bootstrap 3, jQuery 2, Font Awesome; folder `librarian/` dan
-  `student/` masing-masing sekitar 3 MB berisi salinan aset yang sama) diganti satu file CSS
-  (sekitar 9 KB setelah dikompres) dan satu file JS (sekitar 2 KB). Dua huruf variabel
-  totalnya 64 KB. Aset diberi versi hash dan di-cache satu tahun, respons dikompres gzip,
-  dan OPcache aktif.
-- Sampul diperkecil saat unggah dan dimuat dengan `loading="lazy"`. Buku tanpa sampul
-  mendapat sampul buatan dari CSS, tanpa file gambar.
-
-Yang belum dikerjakan: reservasi antrean untuk buku yang sedang habis, notifikasi email,
-dan pemindaian barcode ISBN.
