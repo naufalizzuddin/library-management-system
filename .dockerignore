@@ -1,9 +1,11 @@
 .git
+.github
 .env
 .env.*
+!.env.example
 **/.idea
 *.log
-README.md
+docs
+storage/covers/*
 compose.yaml
-db
-tests
+README.md

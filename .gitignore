@@ -1,2 +1,5 @@
 .env
 *.log
+.idea/
+storage/covers/*
+!storage/covers/.gitkeep

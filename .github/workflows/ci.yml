@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Lint, test & smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build & start
+        run: docker compose up -d --build --wait
+
+      - name: PHP lint
+        run: docker compose exec -T web sh -c 'find bin public src templates tests -name "*.php" -print0 | xargs -0 -n1 php -l > /dev/null'
+
+      - name: Tests
+        run: docker compose exec -T web php tests/run.php
+
+      - name: Seed demo data
+        run: docker compose exec -T web php bin/seed-demo.php --password ci-demo-password
+
+      - name: Smoke test
+        run: |
+          curl --fail --silent http://127.0.0.1:8002/healthz
+          curl --fail --silent --output /dev/null http://127.0.0.1:8002/masuk
+          curl --fail --silent --output /dev/null http://127.0.0.1:8002/assets/css/app.css
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8002/dashboard)" = "303"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8002/../src/db.php)" != "200"
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs db web

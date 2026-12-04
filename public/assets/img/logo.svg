@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tiga buku di rak dengan pita pembatas -->
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="#fff7f2" stroke="#23172b" stroke-width="3"/>
+  <rect x="12" y="15" width="11" height="36" rx="1.5" fill="#64306a" stroke="#23172b" stroke-width="2.5"/>
+  <rect x="25" y="11" width="11" height="40" rx="1.5" fill="#ff5d3a" stroke="#23172b" stroke-width="2.5"/>
+  <rect x="39" y="17" width="10" height="34" rx="1.5" fill="#ece2f0" stroke="#23172b" stroke-width="2.5" transform="rotate(12 44 51)"/>
+  <path d="M14.5 21h6M27.5 17h6M14.5 44h6M27.5 44h6" stroke="#fff7f2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10 51h44" stroke="#23172b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M30.5 11v9l2.5-2 2.5 2v-9" fill="#23172b"/>
+</svg>
